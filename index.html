@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velas de molde | Raíz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=KoHo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Raíz's own: quiet, earthy, unhurried; short lines, italic scent notes, small tracked labels.
+   IDEA: the existing laesenciadelser.mx product pages (Velas armonizadas): linen page, cream info card, dark photo cards.
+   PICTURE: moody photo cards (tinted placeholders until the shoot) with a dark fade and Aboreto titles over them.
+   COLOUR and TYPE: linen #efe9dd, cream #f7f3ea, selva #2d3a28, olive #1a1f16, sage labels #556654. Aboreto + KoHo, as on the site.
+   LAYOUT: site pattern: floating home button, dark hero, "Volver", Aboreto section titles; product = photo + thumbs | info card. */
+:root{color-scheme:light;--bg:#efe9dd;--card:#f7f3ea;--ink:#2f2f2f;--selva:#2d3a28;--olive:#1a1f16;--label:#556654;--line:#dcd3c1;--soft:rgba(216,208,190,.45);--mute:#66645a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 KoHo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Aboreto,Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(24px,3.4vw,30px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--selva);outline-offset:3px;border-radius:8px}
+.lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--label);font-weight:500}
+.it{font-style:italic;color:var(--mute)}
+
+.home{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:30;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18);color:var(--selva)}
+.home svg{width:18px;height:18px}
+.proto{background:var(--sage,#afae90);color:var(--olive);font-size:13px;padding:7px 16px;text-align:center}
+.proto a{font-weight:600}
+.hero{position:relative;color:#fff;padding:84px max(4vw,16px) 34px;background:radial-gradient(ellipse 28% 60% at 74% 62%,rgba(255,206,140,.30),transparent 70%),radial-gradient(ellipse 60% 90% at 20% 100%,rgba(108,125,88,.45),transparent 70%),linear-gradient(165deg,#3a4630,#1a1f16)}
+.hero .lbl{color:rgba(255,255,255,.75)}
+.hero h1{margin-top:6px;text-transform:uppercase}
+.hero p{max-width:56ch;margin:10px 0 0;opacity:.9}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;padding:16px 0 0;min-height:44px}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+
+/* catalog */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.how li{background:var(--card);border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.how .lbl{display:block;margin-bottom:4px}
+.jump{position:sticky;top:0;z-index:15;background:rgba(239,233,221,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:8px;padding:10px max(4vw,16px) 10px}
+@media(min-width:900px){body.hc .jump .wrap{padding-right:230px}}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;min-height:42px;cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip b{font-weight:500;opacity:.55}
+.chip[aria-current=true]{background:var(--selva);color:#fff;border-color:var(--selva)}
+.find input{width:100%;font:16px KoHo,sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;margin-top:22px}
+.gp>h2{margin:38px 0 0;text-transform:uppercase}
+.sec{scroll-margin-top:72px;margin-top:16px;background:var(--card);border-radius:24px;padding:18px 22px 8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sec>header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;padding-bottom:6px}
+.sec>header h3{font-size:21px;text-transform:uppercase}
+.sec>header span{color:var(--mute);font-size:14px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;list-style:none;margin:0;padding:0}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--soft)}
+.rw>a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none}
+.rw .tile{width:52px;height:52px;border-radius:12px}.rw .tile svg{width:52%}
+.rw strong{display:block;font-weight:600;line-height:1.25}
+.rw small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
+.rw small i{font-style:italic}
+.price{white-space:nowrap;font-weight:600}
+.rw .price{min-width:48px;text-align:right}
+.add{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--selva);color:var(--selva);background:none;cursor:pointer;font-size:22px;line-height:1}
+.add:hover{background:var(--selva);color:#fff}
+.mini{display:flex;align-items:center;border-radius:999px;background:var(--selva);color:#fff}
+.mini button{width:36px;height:44px;border:0;background:none;color:inherit;cursor:pointer;font-size:18px}
+.mini span{min-width:18px;text-align:center;font-weight:600}
+.empty{padding:30px 0;color:var(--mute)}
+
+/* tiles = photo placeholders */
+.tile{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(255,230,190,.22),transparent 55%),linear-gradient(165deg,var(--t1),var(--t2));color:#f3ecdc;overflow:hidden}
+.tile svg{width:38%;height:auto;opacity:.9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+
+/* product */
+.pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.5vw,40px);align-items:start;margin-top:14px}
+.galgrid{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:12px}
+.galwrap{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;scrollbar-width:none;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.gal::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5}
+.slide .tile{height:100%}
+.cap{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(247,243,234,.94);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.35}
+.cap b{display:block;font-size:14.5px;font-weight:600}
+.cap i{color:var(--mute)}
+.cap .have{color:#3d6b34;font-weight:600}.cap .miss{color:#9a3b22;font-weight:600}
+.nav2{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(247,243,234,.92);color:var(--selva);cursor:pointer;font-size:20px;z-index:3}
+.nav2.p{left:10px}.nav2.n{right:10px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{position:relative;width:78px;height:98px;border-radius:12px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:none;flex:none}
+.thumbs button .tile{height:100%}.thumbs .tile svg{width:50%}
+.thumbs button[aria-current=true]{border-color:var(--selva)}
+.thumbs .n{position:absolute;top:4px;left:6px;font:600 11px KoHo;color:#fff}
+.info{background:var(--card);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.info h1{font-size:30px;text-transform:uppercase}
+.info .col{display:inline-block;margin-bottom:12px;text-decoration:none}
+.info .it{margin:10px 0 0}
+.info .lead{margin:14px 0 0}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px;margin:14px 0 0}
+.info hr{border:0;border-top:1px solid var(--line);margin:22px 0 16px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 30px}
+.facts div{display:flex;flex-direction:column;gap:2px}
+.facts ul{margin:0;padding:0;list-style:none}
+.facts.wide{display:block;margin-top:14px}
+.pbig{font-size:30px;font-weight:700;color:var(--selva);margin:20px 0 14px}.pbig small{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
+.qty{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qty label{font-weight:500}
+.step{display:flex;border:1px solid var(--line);border-radius:999px;background:#fff}
+.step button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:20px;color:var(--selva)}
+.step input{width:46px;border:0;text-align:center;font:600 16px KoHo;background:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;border-radius:999px;font-weight:500;font-size:16px;letter-spacing:.4px;border:0;cursor:pointer;background:var(--selva);color:#fff;text-decoration:none;padding:0 7px 0 26px;box-shadow:0 6px 16px rgba(45,58,40,.3);width:100%;max-width:420px}
+.btn .ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;flex:none}
+.btn .ic svg{width:19px;height:19px}
+.btn.ghost{background:none;color:var(--selva);border:1.5px solid var(--selva);box-shadow:none;min-height:50px;margin-top:10px}
+.btn.ghost .ic{background:var(--soft)}
+.btn:hover{filter:brightness(1.12)}
+.tiny{font-size:13px;color:var(--mute);margin:12px 0 0}
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.care .lbl{display:block;margin-bottom:6px}
+.care p{margin:0;color:var(--mute)}
+.recs h2{text-align:center;text-transform:uppercase}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.pc{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12);transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.pc .tile{position:absolute;inset:0;place-items:start center;padding-top:16%}.pc .tile svg{width:36%}
+.pc .ov{position:absolute;inset:auto 0 0 0;padding:60px 16px 16px;background:linear-gradient(transparent,rgba(26,31,22,.88))}
+.pc h3{font-size:clamp(15px,3.8vw,18px);text-transform:uppercase}
+.pc i{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.pc .why{display:inline-block;margin-top:8px;font-size:12px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 9px}
+.pc .pr{position:absolute;top:12px;right:12px;background:rgba(247,243,234,.92);color:var(--selva);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.bar{display:none}
+
+/* brief */
+table.brief{width:100%;border-collapse:collapse;font-size:15px}
+.brief th{text-align:left;font-weight:500;padding:10px;border-bottom:1px solid var(--ink)}
+.brief td{padding:10px;border-bottom:1px solid var(--soft);vertical-align:top}
+.brief td.r{text-align:right}
+.ok{color:#3d6b34;font-weight:600}.no{color:#9a3b22;font-weight:600}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:16px}
+.stats div{font-size:14px;opacity:.85}.stats b{display:block;font:400 38px Aboreto,serif}
+
+/* cart */
+.pill{position:fixed;right:max(3vw,16px);bottom:18px;z-index:25;display:none;align-items:center;gap:12px;border:0;border-radius:999px;background:var(--selva);color:#fff;font-weight:500;font-size:16px;min-height:56px;padding:0 8px 0 22px;cursor:pointer;box-shadow:0 8px 24px rgba(26,31,22,.35)}
+.pill.on{display:flex}.pill .c{background:var(--card);color:var(--selva);border-radius:999px;min-width:40px;height:40px;display:grid;place-items:center;font-size:15px;font-weight:700;padding:0 8px}
+.pill.bump{animation:bump .35s}@keyframes bump{50%{transform:scale(1.06)}}
+.scrim{position:fixed;inset:0;background:rgba(26,31,22,.5);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:41;display:none;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
+.open .scrim{display:block}.open .drawer{display:flex}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px;text-transform:uppercase}
+.dh button{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+.db{flex:1;overflow-y:auto;padding:4px 20px 18px}
+.ci{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .tile{width:48px;height:48px;border-radius:12px}.ci .tile svg{width:52%}
+.ci strong{display:block;line-height:1.25;font-weight:600}.ci small{color:var(--mute);font-size:13px}
+.ci .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ci .mini{background:var(--card);color:var(--selva);border:1px solid var(--line)}
+.rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700;color:var(--selva);padding:14px 0 4px}
+.fine{font-size:13px;color:var(--mute);margin:0 0 14px}
+.fld{display:block;margin-top:12px;font-weight:500;font-size:14px}
+.fld input,.fld textarea,.fld select{display:block;width:100%;margin-top:6px;font:16px KoHo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.fld textarea{min-height:70px;resize:vertical}
+.df{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.df .btn{max-width:none}
+details.pv{margin-top:14px;font-size:14px}details.pv summary{cursor:pointer;color:var(--mute);min-height:32px}
+details.pv p{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0 0;overflow-wrap:anywhere}
+.clear{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;flex-wrap:wrap}
+.clear button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+
+footer{background:var(--olive);color:rgba(255,255,255,.7);font-size:14px;padding:40px 24px}
+footer .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+footer .so{display:flex;gap:16px;flex-wrap:wrap}footer .so a{text-decoration:none}
+footer .mid{text-align:center}footer .mid .lbl{color:rgba(255,255,255,.75);display:block}
+footer .rt{text-align:right}
+
+@media(max-width:899px){
+ .pdp{grid-template-columns:minmax(0,1fr)}
+ .galgrid{grid-template-columns:minmax(0,1fr)}
+ .thumbs{flex-direction:row;overflow-x:auto}
+ .thumbs button{width:64px;height:80px}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rows{grid-template-columns:minmax(0,1fr)}
+ .bar.on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+ .bar .btn{flex:1;min-height:50px;max-width:none}
+ .bar .cbtn{position:relative;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--selva);color:var(--selva);background:none;cursor:pointer;flex:none;display:grid;place-items:center}
+ .bar .cbtn svg{width:22px;height:22px}
+ .bar .cbtn b{position:absolute;top:-4px;right:-4px;background:var(--selva);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 5px}
+ .bar .cbtn b[hidden]{display:none}
+ body.pd{padding-bottom:76px}
+ body.pd .pill{display:none}
+}
+@media(max-width:600px){
+ .how{grid-template-columns:minmax(0,1fr);gap:8px}.how li{display:flex;gap:10px;align-items:baseline;padding:9px 14px}.how .lbl{flex:none;width:96px;margin:0}
+ .sec{padding:14px 14px 4px;border-radius:20px}
+ .pill{left:16px;right:16px;justify-content:space-between}
+ .pgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.pc{flex:0 0 72%;scroll-snap-align:start}
+ footer .wrap{grid-template-columns:minmax(0,1fr);text-align:center}footer .so{justify-content:center}footer .rt{text-align:center}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.brief.stack td.r{text-align:start}
+}
+@media(max-width:899px){body.hc{padding-bottom:84px}}
+@media(min-width:900px){.pill{top:14px;bottom:auto;min-height:50px}.pill .c{height:36px;min-width:36px}}
+@media(prefers-reduced-motion:reduce){.pc,.pc:hover{transition:none;transform:none}.pill.bump{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="home" href="https://laesenciadelser.mx/" aria-label="Inicio de Raíz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4Z"/></svg></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-nav" viewBox="0 0 100 100"><path fill="currentColor" d="M50 8 72 40H61l17 24H64l18 24H18l18-24H22l17-24H28Z"/><path fill="#fff" opacity=".22" d="M50 8 39 40h6Zm-11 32-17 24h8Zm-3 24-18 24h9Z"/><rect x="44" y="88" width="12" height="9" rx="2" fill="currentColor" opacity=".8"/></symbol>
+ <symbol id="i-cnav" viewBox="0 0 100 100"><path d="M50 6v12" stroke="currentColor" stroke-width="3" fill="none"/><rect x="42" y="18" width="16" height="10" rx="2" fill="currentColor" opacity=".8"/><circle cx="50" cy="60" r="31" fill="currentColor"/><path d="M20 56q30 12 60 0" stroke="#fff" stroke-width="4" opacity=".35" fill="none"/><circle cx="38" cy="46" r="7" fill="#fff" opacity=".28"/></symbol>
+ <symbol id="i-hal" viewBox="0 0 100 100"><path fill="currentColor" d="M26 90V46a24 24 0 0 1 48 0v44l-8-7-8 7-8-7-8 7-8-7Z"/><ellipse cx="41" cy="48" rx="5" ry="7" fill="#fff" opacity=".85"/><ellipse cx="59" cy="48" rx="5" ry="7" fill="#fff" opacity=".85"/><path d="M33 30a18 18 0 0 1 12-8" stroke="#fff" stroke-width="4" opacity=".3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-sv" viewBox="0 0 100 100"><path fill="currentColor" d="M50 86C18 63 10 45 19 31c9-13 26-11 31 3 5-14 22-16 31-3 9 14 1 32-31 55Z"/><path d="M26 36q4-8 12-7" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-flo" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="26" r="17"/><circle cx="73" cy="43" r="17"/><circle cx="64" cy="70" r="17"/><circle cx="36" cy="70" r="17"/><circle cx="27" cy="43" r="17"/></g><circle cx="50" cy="50" r="12" fill="#fff" opacity=".55"/></symbol>
+ <symbol id="i-cac" viewBox="0 0 100 100"><path fill="currentColor" opacity=".7" d="M26 74h48l-6 22H32Z"/><rect x="40" y="10" width="20" height="66" rx="10" fill="currentColor"/><path d="M40 52H30a8 8 0 0 1-8-8V30a6 6 0 0 1 12 0v12h6Zm20-8h10V24a6 6 0 0 1 12 0v20a8 8 0 0 1-8 8H60Z" fill="currentColor"/><path d="M47 18v50" stroke="#fff" stroke-width="3" opacity=".3"/></symbol>
+ <symbol id="i-inf" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="27" cy="30" r="13"/><circle cx="73" cy="30" r="13"/><circle cx="50" cy="56" r="33"/></g><ellipse cx="50" cy="68" rx="13" ry="10" fill="#fff" opacity=".4"/><circle cx="39" cy="50" r="4" fill="#fff" opacity=".85"/><circle cx="61" cy="50" r="4" fill="#fff" opacity=".85"/></symbol>
+ <symbol id="i-rel" viewBox="0 0 100 100"><ellipse cx="50" cy="13" rx="15" ry="5" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="27" cy="52" rx="13" ry="24" fill="currentColor" opacity=".6"/><ellipse cx="73" cy="52" rx="13" ry="24" fill="currentColor" opacity=".6"/><circle cx="50" cy="31" r="11" fill="currentColor"/><path d="M50 42 70 94H30Z" fill="currentColor"/><path d="M47 48 38 88" stroke="#fff" stroke-width="3" opacity=".3"/></symbol>
+ <symbol id="i-col" viewBox="0 0 100 100"><path d="M50 4v20" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="26" r="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="30" width="52" height="64" rx="26" fill="currentColor"/><circle cx="50" cy="62" r="11" fill="#fff" opacity=".4"/><path d="M33 46q4-8 11-10" stroke="#fff" stroke-width="4" opacity=".3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+<main id="app"></main>
+<div class="bar" id="bar"></div>
+<button class="pill" id="pill" aria-haspopup="dialog"><span id="pillt">Ver pedido</span><span class="c" id="pillc">0</span></button>
+<div id="cartroot"><div class="scrim" id="scrim"></div>
+<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" id="drawer">
+ <div class="dh"><h2 id="dtitle">Tu pedido</h2><button id="dclose" aria-label="Cerrar">×</button></div>
+ <div class="db" id="dbody"></div>
+ <div class="df" id="dfoot"></div>
+</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1.2 12H6.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol></svg>
+<div class="proto">Prototipo con el diseño del sitio. Las imágenes son espacios para la sesión de fotos · <a href="#fotos">Brief de fotos</a></div>
+<footer><div class="wrap">
+ <div class="so"><a href="https://instagram.com/raiz.mx">Instagram</a><a href="https://wa.me/527222014128">WhatsApp 722 201 4128</a><span>hola@raiz.com</span></div>
+ <div class="mid"><span class="lbl">— Desde 2018 —</span>© 2026 Raíz · La esencia del ser</div>
+ <div class="rt">Velas hechas a mano en Metepec</div>
+</div></footer>
+<script>
+{
+const WA='527222014128', SITE='https://laesenciadelser.mx/velas-de-molde/';
+const COLS={
+ nav:{n:'Navidad',s:'navidad',t:['#7b4a40','#2e1d18','#f3ecdc'],amb:'Bajo el árbol o en la mesa navideña',ideal:'Para tu mesa navideña, el árbol o un regalo de intercambio.'},
+ cnav:{n:'Colgantes de Navidad',s:'colgantes-navidad',t:['#5a6b4c','#1f281b','#f3ecdc'],amb:'Colgado en un árbol de Navidad real',ideal:'Para colgar en el árbol de Navidad: perfuma sin flama.'},
+ hal:{n:'Halloween y Día de Muertos',s:'halloween',t:['#8a6236','#2f2012','#f3ecdc'],amb:'En una ofrenda con cempasúchil y papel picado',ideal:'Para tu ofrenda de Día de Muertos o la decoración de Halloween.'},
+ sv:{n:'14 de febrero',s:'san-valentin',t:['#8a5d66','#33222a','#f3ecdc'],amb:'Dentro de una caja de regalo con moño',ideal:'Un detalle para regalar el 14 de febrero.'},
+ flo:{n:'Flores',s:'flores',t:['#756a8a','#2c2736','#f3ecdc'],amb:'En un buró o tocador con luz de ventana',ideal:'Para tu recámara, el tocador o un regalo para cualquier fecha.'},
+ cac:{n:'Cactus y suculentas',s:'cactus',t:['#717d58','#283020','#f3ecdc'],amb:'En una repisa junto a plantas reales',ideal:'Para quien ama las plantas, sin tener que regarlas.'},
+ inf:{n:'Infantiles',s:'infantiles',t:['#677a88','#252e36','#f3ecdc'],amb:'En la repisa de un cuarto infantil',ideal:'Para decorar el cuarto de los peques o una mesa de fiesta.'},
+ rel:{n:'Religiosas',s:'religiosas',t:['#8e7b52','#352d1c','#f3ecdc'],amb:'En un altar o nicho con flores',ideal:'Piezas para altar, ofrenda y oración.'},
+ col:{n:'Colgantes para casa',s:'colgantes',t:['#857358','#2f281e','#f3ecdc'],amb:'Colgado en el clóset o en la perilla de una puerta',ideal:'Para el clóset, el auto o la perilla de una puerta.'}};
+const AFF={nav:{cnav:3},cnav:{nav:3},hal:{rel:1},sv:{flo:2,inf:1},flo:{sv:2,col:2,cac:2},cac:{flo:2,col:1},inf:{col:1,sv:1},rel:{hal:1,flo:1},col:{flo:2,inf:1,cac:1}};
+// col, name, price, kit, scent, size (string or [[piece,size]]), note, current photo, type v/m/c/d, flags
+const RAW=[
+['nav','Gnomos Navideños',195,'Kit de 3','frozen berries',[['Gnomo A','7 × 4 × 3 cm · 44 g'],['Gnomo B','9.5 × 4 × 3 cm · 43 g'],['Gnomo C','8 × 4.5 × 3.5 cm · 43 g']],'Se muestran de izquierda a derecha.','navidad/navidad-gnomos-rojos.jpg','v'],
+['nav','Gnomo Copo de Nieve',80,'','frozen berries','9 × 4 × 4 cm · 63 g','','navidad/navidad-gnomo-pino-verde.jpg','v'],
+['nav','Pino A',75,'','pino navideño','8 × 4 × 7 cm · 66 g','','navidad/navidad-gnomo-pino-verde.jpg','v'],
+['nav','Pino B',75,'','pino navideño','9 × 4 × 4 cm · 58 g','','navidad/navidad-pino-verde-santa.jpg','v'],
+['nav','Pino C',75,'','pino navideño','9 × 6 × 4 cm · 51 g','','navidad/pino-c.png','v'],
+['nav','Pino D',75,'','pino navideño','9 × 4 × 5 cm · 53 g','','navidad/pino-c.png','v'],
+['nav','Santa con Saco',110,'','winter holidays','10 × 5 × 2 cm · 98 g','','navidad/navidad-pino-verde-santa.jpg','v'],
+['nav','Santa y Muñeco de Nieve',130,'Kit de 2','winter holidays',[['Cabeza de Santa','7 × 4.5 × 4.5 cm · 62 g'],['Mini muñeco de nieve','6 × 4 × 2 cm · 23 g']],'','','v'],
+['nav','Muñeco de Nieve',85,'','frozen berries','10 × 6 × 4 cm · 110 g','','navidad/navidad-muneco-nieve-reno.jpg','v'],
+['nav','Muñecos de Nieve',200,'Kit de 3','frozen berries','6 × 6 × 2.5 cm · 45 g c/u','','navidad/navidad-munecos-nieve-trio.jpg','v'],
+['nav','Reno',95,'','manzana canela','9 × 7 × 4 cm · 136 g','','navidad/navidad-muneco-nieve-reno.jpg','v'],
+['nav','Borreguito',90,'','copal y coco','5 × 5 × 5 cm · 64 g','','navidad/navidad-borreguito.jpg','v'],
+['nav','Nochebuenas',100,'Kit de 3','manzana canela',[['Nochebuena vela (1)','2 × 7 × 7 cm · 40 g'],['Nochebuena para melter (2)','0.5 × 4.5 × 4.5 cm · 8 g']],'Una vela y dos figuras para melter.','navidad/navidad-flores-nochebuena.jpg','v','mp'],
+['nav','Melter con Figuras Navideñas',250,'Set','de temporada','8 × 6 × 6 cm · 40 g','Incluye melter, vela de té y frasco de vidrio con 6 figuras aromáticas navideñas.','navidad/navidad-quemador-figuras.jpg','m','mb'],
+['nav','Mini Velas Navideñas',250,'Kit de 3','de temporada','6 × 5.5 × 5.5 cm · 120 g','Las figuras decorativas pueden variar.','navidad/navidad-vasos-figuras-bokeh.jpg','v'],
+['cnav','Esferas 1',190,'Kit de 3','de temporada',[['Estrella','7 × 7 × 1.5 cm · 30 g'],['Pino blanco','9 × 6 × 2 cm · 43 g'],['Reno','7.5 × 6.5 × 2 cm · 44 g']],'','colgantes-navidad/colgantes-navidad-pino-reno-estrella.jpg','c'],
+['cnav','Esferas 2',190,'Kit de 3','de temporada',[['Corona navideña','6 × 6 × 1.5 cm · 26 g'],['Muñeco de nieve blanco','8.5 × 4.5 × 1 cm · 27 g'],['Santa Claus','7.5 × 5.5 × 1 cm · 31 g']],'','colgantes-navidad/colgante-corona-santa.jpg','c'],
+['cnav','Muñeco de Jengibre',190,'Kit de 2','de temporada','7 × 5.5 × 1.5 cm · 27 g c/u','','colgantes-navidad/colgante-gingerbread.jpg','c'],
+['cnav','Muñecos de Nieve Colgantes',190,'Kit de 3','de temporada','8.5 × 4.5 × 1 cm · 27 g c/u','','colgantes-navidad/colgante-munecos-nieve.jpg','c'],
+['cnav','Pino Navideño Colgante',60,'','de temporada','9 × 6 × 2 cm · 43 g','','colgantes-navidad/colgante-pino-navidad.jpg','c'],
+['hal','Fantasma sobre Calabaza',95,'','cempasúchil y copal','7.5 × 6 × 3 cm · 118 g','','halloween/halloween-fantasmas-calabaza.jpg','v'],
+['hal','Calabazas',120,'Kit de 2','mirra y vainilla',[['Calabaza grande','4 × 5 × 4 cm · 60 g'],['Calabaza chica','3 × 3 × 2 cm · 18 g']],'','halloween/halloween-fantasmas-calabazas.jpg','v'],
+['hal','Fantasma Chico',110,'Kit de 2','cempasúchil y copal','5 × 2.5 × 3.5 cm · 21 g c/u','','halloween/halloween-fantasmas-calabaza.jpg','v'],
+['hal','Fantasma Grande',85,'','cempasúchil y copal','8 × 8 × 5.5 cm · 104 g','','halloween/halloween-fantasmas-calabaza.jpg','v'],
+['hal','Fantasma Scream',70,'','cempasúchil y copal','7.5 × 4 × 4.5 cm · 54 g','','halloween/halloween-fantasma.jpg','v'],
+['hal','Cempasúchil',70,'','cempasúchil','4 × 7 × 7 cm · 64 g','Colores como se muestran en la foto.','halloween/halloween-esferas-cempasuchil.jpg','v'],
+['hal','Cráneo y Huesos',100,'Kit de 2','cempasúchil y copal',[['Cráneo','4.5 × 4 × 1.5 cm · 20 g'],['Huesos','3.5 × 4 × 2 cm · 16 g']],'','halloween/halloween-calavera-calabaza-huesos.jpg','v'],
+['hal','Gato de Papel Picado',65,'','mirra y vainilla','7 × 6 × 1.5 cm · 46 g','','halloween/halloween-calavera-calabaza-huesos.jpg','v'],
+['hal','Ofrenda',120,'Kit de 2','naranja y azahar',[['Cráneo café','4 × 3 × 2 cm · 32 g'],['Pan de muerto','4 × 4.5 × 5.5 cm · 46 g']],'','halloween/halloween-calavera-pan-muerto.jpg','v'],
+['sv','Corazón Panal Grande',120,'','rosa velvet','4 × 9 × 8 cm · 196 g','','','v'],
+['sv','Corazón Panal Pequeño',55,'','rosa velvet','2 × 4 × 4 cm · 22 g','','','v'],
+['sv','Corazón 3D',70,'','rosa velvet','4 × 5 cm · 65 g','','','v'],
+['sv','Conejo Corazón',70,'','ámbar místico','7 × 6 × 17 cm · 67 g','El color del moño puede variar.','san-valentin/sanvalentin-perrito-conejo.jpg','v'],
+['sv','Conejo Rosa',100,'','ámbar místico','7 × 7 × 5 cm · 133 g','El color de la rosa puede variar.','san-valentin/sanvalentin-perrito-conejo.jpg','v'],
+['sv','Ositos con Rosas',80,'','ámbar místico','8 × 6 × 2 cm · 92 g','','','v'],
+['flo','Peonía Chica',150,'Paquete de 3','gardenia y pétalos orientales','3 × 5 × 4 cm · 36 g c/u','','','v'],
+['flo','Peonía Grande',250,'Paquete de 3','gardenia y pétalos orientales','4 × 7 × 6 cm · 65 g c/u','','flores/flores-peonias-surtido.jpg','v'],
+['flo','Vela Aromática con Flores',120,'','rosas y bergamota','3 × 7 × 7 cm · 100 g','Base rellena con cera de soya, decorada con flores de cera de soya. Los colores pueden variar.','flores/flores-vela-tarro-flor.jpg','v'],
+['flo','Maceta con Flores Decorativas',190,'','rosas y bergamota','11 × 8 × 8 cm · 242 g','Pieza decorativa con flores de cera de soya. Los colores y el modelo de maceta pueden variar.','flores/flores-arreglo-maceta.jpg','d'],
+['flo','Margarita',80,'Kit de 2','bergamota y gardenia','1 × 5 × 5 cm · 19 g c/u','Solo se quema el centro.','flores/flores-margarita-amarilla.jpg','v'],
+['flo','Mini Flores',90,'Kit de 10','rosas y bergamota','2 × 3 × 3 cm · 6 g c/u','Piezas para usar en melter. Los colores pueden variar.','flores/flores-rosas-surtido-canasta.jpg','m','mp'],
+['cac','Cactus en Maceta',100,'','bosque y té verde','9 × 4 × 5 cm · 80–100 g','Incluye maceta de barro.','terrarios/terrarios-cactus-maceta.jpg','d'],
+['cac','Cactus y Suculentas',190,'Kit de 3','bosque y té verde','5 × 5 × 2.5 cm · 15–40 g c/u','No incluye terrario.','terrarios/terrarios-desierto-flor.jpg','d'],
+['cac','Cactus y Suculentas en Maceta',270,'Kit de 3','bosque y té verde','9 × 4 × 5 cm · 80–100 g c/u','Incluye macetas de barro.','','d'],
+['inf','Animalitos',190,'Kit de 3','manzana verde y algodón',[['Gato','4 × 7 × 2 cm · 30 g'],['Pato','5 × 6 × 2 cm · 30 g'],['Perro','5 × 6 × 2 cm · 30 g']],'El color puede variar.','infantiles/infantiles-animalitos-pastel.jpg','v'],
+['inf','Oso Colmena',60,'','manzana verde y algodón','4 × 7 × 6 cm · 42 g','','infantiles/infantiles-colmena-oso.jpg','v'],
+['rel','Sagrada Familia',115,'','palo santo y pachulí','8 × 5 × 5 cm · 126 g','','religiosas/religiosas-sagrada-familia.jpg','v'],
+['rel','Sagrada Familia Ovalada',75,'','palo santo y pachulí','7 × 4 × 2 cm · 76 g','','','v'],
+['rel','Ángel Corazón',165,'Kit de 3','bergamota y eucalipto','7 × 6 × 1 cm · 34 g c/u','La foto actual muestra 2 de las 3 piezas.','religiosas/religiosas-angeles.jpg','v'],
+['rel','Ángel Relieve',85,'','bergamota y eucalipto','9 × 8 × 2 cm · 108 g','','religiosas/religiosas-angeles.jpg','v'],
+['rel','Cirio y Virgen',150,'Kit de 2','rosas y copal',[['Cirio pequeño','7 × 4 × 5 cm · 92 g'],['Virgen de Guadalupe','9 × 3 × 2 cm · 30 g']],'','religiosas/religiosas-virgen-columna.jpg','v'],
+['col','Colgante Narciso',90,'','floral o amaderado','10 × 5 × 1 cm · 50 g','Disponible en ovalado y cuadrado.','','c'],
+['col','Colgante Rosa',90,'','floral o amaderado','10 × 5 × 1 cm · 50 g','Disponible en ovalado y cuadrado.','','c'],
+['col','Colgante Margarita',90,'','floral o amaderado','10 × 5 × 1 cm · 50 g','Disponible en ovalado y cuadrado.','colgantes/colgante-margarita-azul.jpg','c'],
+['col','Colgante Oso',90,'','manzana verde y algodón','10 × 5 × 1 cm · 50 g','Disponible en ovalado y cuadrado.','colgantes/colgante-oso.jpg','c'],
+['col','Colgante de Frutas',360,'Juego de 6','frutal o especiado','45 × 6 × 2 cm · 262 g','Juego de 6 frutas.','colgantes/colgante-guirnalda-frutas.jpg','c']];
+
+const slugify=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=RAW.map(([c,n,p,k,sc,sz,no,img,t,f],i)=>({i,c,n,p,k,sc,sz,no,img,t,f:f||'',id:slugify(n)}));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const NOTES=['rosa','bergamota','gardenia','copal','cempasúchil','mirra','vainilla','manzana','canela','pino','berries','winter','temporada','palo santo','eucalipto','algodón','floral','amaderado','frutal','bosque','ámbar','coco','azahar'];
+const notesOf=p=>NOTES.filter(k=>p.sc.includes(k));
+const TYPE={v:'Vela de molde hecha a mano',m:'Pieza aromática para melter hecha a mano',c:'Colgante aromático hecho a mano',d:'Pieza decorativa hecha a mano'};
+const CARE={
+ v:['Cómo usarla','Corta la mecha a unos 5 mm antes de encenderla. Colócala sobre una base resistente al calor, lejos de corrientes de aire, cortinas, niños y mascotas. Nunca la dejes encendida sin supervisión.'],
+ m:['Cómo usarla','Coloca las piezas en el plato del melter y enciende una vela de té debajo. La cera se derrite y libera el aroma sin quemarse. Cuando pierda aroma, cámbiala por piezas nuevas. No dejes el melter encendido sin supervisión.'],
+ c:['Cómo usarlo','Es un aromatizante de cera, no una vela: perfuma sin flama. Cuélgalo lejos del sol directo y de fuentes de calor para que conserve su forma y su color.'],
+ d:['Cómo cuidarla','Pieza decorativa de cera de soya. Mantenla lejos del sol directo y de fuentes de calor para conservar su forma y su color.']};
+const FIFTH={v:['Encendida','Toma con poca luz; la flama como única fuente de luz.'],m:['En uso','Sobre el melter con la vela de té encendida, cera derretida.'],c:['Colgada','En su lugar de uso, con el cordón visible.'],d:['Vista 3/4 y posterior','Gira la pieza para mostrar volumen y la base.']};
+
+function shots(p){
+ const C=COLS[p.c];
+ const s=[
+  {t:'Principal',d:'Fondo neutro, luz suave de ventana, pieza centrada.',cur:p.img},
+  {t:'Detalle de textura',d:'Macro con luz lateral para mostrar el relieve del molde.'},
+  {t:'Escala',d:'En la palma de la mano o junto a una taza, para que se entienda el tamaño.'},
+  {t:'Ambientada',d:C.amb+'.'},
+  {t:FIFTH[p.t][0],d:FIFTH[p.t][1]}];
+ if(p.k) s.push({t:'Kit completo',d:'Todas las piezas del kit separadas, en el orden en que se describen.'});
+ return s;
+}
+const fmt=n=>'$'+n.toLocaleString('es-MX');
+const url=p=>SITE+COLS[p.c].s+'/'+p.id;
+const msg=(p,q)=>`Hola! Quiero comprar el producto "${p.n}" (${fmt(p.p)}${p.k?' · '+p.k:''})${q>1?`, cantidad: ${q}`:''}. ¿Me puedes dar más información?
+${url(p)}`;
+const wa=(p,q)=>`https://wa.me/${WA}?text=${encodeURIComponent(msg(p,q))}`;
+const tile=(c,cls='')=>{const t=COLS[c].t;return `<div class="tile ${cls}" style="--t1:${t[0]};--t2:${t[1]}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-${c}"/></svg></div>`};
+
+function recs(p){
+ return P.filter(o=>o!==p).map(o=>{
+  const r=[];
+  if(p.f==='mp'&&o.f==='mb') r.push([10,'Para usar tus piezas de melter']);
+  if(p.f==='mb'&&o.f==='mp') r.push([10,'Repuesto para tu melter']);
+  if(p.img&&o.img===p.img) r.push([5,'Aparecen juntos en la foto']);
+  const sh=notesOf(p).filter(k=>notesOf(o).includes(k));
+  if(sh.length&&!['temporada','floral'].includes(sh[0])) r.push([3,'Mismo aroma: '+o.sc]);
+  if(o.c===p.c) r.push([3,'De la misma colección']);
+  const a=(AFF[p.c]||{})[o.c]; if(a) r.push([a,'Va bien con '+p.n]);
+  if(Math.abs(o.p-p.p)/p.p<.35) r.push([1,'Precio similar']);
+  const sc=r.reduce((s,x)=>s+x[0],0); r.sort((x,y)=>y[0]-x[0]);
+  return {o,sc,why:r[0]?r[0][1]:'',d:Math.abs(o.p-p.p)};
+ }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||a.d-b.d).reduce((out,x)=>{
+  if(out.length<4&&(x.o.c!==p.c||out.filter(y=>y.o.c===p.c).length<3)) out.push(x); return out;},[]);
+}
+
+const fmtL=n=>'$'+n.toFixed(2);
+const pc=(p,why)=>`<a class="pc" href="#${p.id}">${tile(p.c)}<span class="pr">${fmt(p.p)}</span><div class="ov"><h3>${esc(p.n)}</h3><i>${esc(p.sc[0].toUpperCase()+p.sc.slice(1))}</i>${why?`<span class="why">${esc(why)}</span>`:''}</div></a>`;
+
+const app=document.getElementById('app'), bar=document.getElementById('bar');
+
+// season-aware order: what's in season first, then year-round, then other dates
+function order(){
+ const m=new Date().getMonth();
+ const now=m===9?['hal']:m===10?['nav','cnav','hal']:m===11?['nav','cnav']:m<=1?['sv']:[];
+ const year=['flo','cac','inf','rel','col'], other=['nav','cnav','hal','sv'].filter(c=>!now.includes(c));
+ return [['De temporada','Piezas para la fecha que viene.',now],['Todo el año','Decoración y detalles que no dependen de la fecha.',year],['Otras fechas','Piezas de temporada para el resto del año.',other]].filter(g=>g[2].length);
+}
+const ctl=p=>{const q=cart[p.id]||0;return q?`<div class="mini" data-ctl="${p.id}"><button data-dec="${p.id}" aria-label="Quitar uno de ${esc(p.n)}">−</button><span aria-live="polite">${q}</span><button data-inc="${p.id}" aria-label="Agregar otro ${esc(p.n)}">+</button></div>`:`<button class="add" data-ctl="${p.id}" data-inc="${p.id}" aria-label="Agregar ${esc(p.n)} al pedido">+</button>`};
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const row=p=>`<li class="rw" data-s="${esc(fold(p.n+' '+p.sc+' '+COLS[p.c].n))}"><a href="#${p.id}">${tile(p.c)}<span><strong>${esc(p.n)}</strong><small>${esc(p.k||'Pieza')} · <i>${esc(p.sc)}</i></small></span></a><span class="price">${fmt(p.p)}</span>${ctl(p)}</li>`;
+
+function catalog(){
+ const G=order(), ids=G.flatMap(g=>g[2]);
+ return `<section class="hero"><div class="wrap"><span class="lbl">Raíz</span><h1>Velas de molde</h1><p>Para regalar, decorar y celebrar cada fecha. Hechas a mano en cera de soya.</p></div></section>
+ <div class="wrap" style="padding:0 max(4vw,16px)"><a class="back" href="https://laesenciadelser.mx/">← Volver</a>
+ <ol class="how"><li><span class="lbl">Elige</span>Toca + para sumar piezas a tu pedido.</li><li><span class="lbl">Envía</span>Tu lista llega completa por WhatsApp. No se paga en línea.</li><li><span class="lbl">Confirmamos</span>Te respondemos con disponibilidad, total y entrega.</li></ol></div>
+ <nav class="jump" aria-label="Colecciones" style="margin-top:20px"><div class="wrap scroll">${ids.map(k=>`<button class="chip" data-jump="${k}">${esc(COLS[k].n)} <b>${P.filter(p=>p.c===k).length}</b></button>`).join('')}</div></nav>
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="find"><input id="find" type="search" placeholder="Buscar pieza o aroma: pino, rosa, fantasma…" aria-label="Buscar pieza o aroma" autocomplete="off"></div>
+  <p class="empty" id="none" hidden>No encontramos piezas con esa búsqueda.</p>
+  ${G.map(([g,d,cs])=>`<div class="gp"><h2>${g}</h2><p class="sub">${d}</p>${cs.map(k=>{const L=P.filter(p=>p.c===k);return `<section class="sec" id="s-${k}"><header><h3>${esc(COLS[k].n)}</h3><span>${L.length} piezas · desde ${fmt(Math.min(...L.map(p=>p.p)))}</span></header><ul class="rows">${L.map(row).join('')}</ul></section>`}).join('')}</div>`).join('')}
+ </div></section>`;
+}
+function bindCatalog(f){
+ const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+ const go=(k,b)=>{const s=document.getElementById('s-'+k);if(s)window.scrollTo({top:s.getBoundingClientRect().top+scrollY-70,behavior:b})};
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>go(b.dataset.jump,smooth()));
+ const secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const k=e.target.id.slice(2);document.querySelectorAll('[data-jump]').forEach(b=>{const on=b.dataset.jump===k;b.setAttribute('aria-current',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})})}},{rootMargin:'-30% 0px -60% 0px'});
+ document.querySelectorAll('.sec').forEach(s=>secObs.observe(s));
+ const fi=document.getElementById('find');
+ fi.addEventListener('input',()=>{const q=fold(fi.value).trim();let any=0;
+  document.querySelectorAll('.sec').forEach(s=>{let n=0;s.querySelectorAll('.rw').forEach(r=>{const ok=!q||r.dataset.s.includes(q);r.hidden=!ok;n+=ok});s.hidden=!n;any+=n});
+  document.querySelectorAll('.gp').forEach(g=>g.hidden=![...g.querySelectorAll('.sec')].some(s=>!s.hidden));
+  document.getElementById('none').hidden=!!any});
+ if(f) requestAnimationFrame(()=>setTimeout(()=>go(f,'auto'),80));
+}
+
+function product(p){
+ const C=COLS[p.c], S=shots(p), kit=Array.isArray(p.sz);
+ const [dim,wt]=kit?['','']:p.sz.split(' · ');
+ const facts=`<div class="facts"><div><span class="lbl">Presentación</span>${esc(p.k||'Pieza individual')}</div>${kit?'':`<div><span class="lbl">Medidas</span>${esc(dim)}</div><div><span class="lbl">Peso</span>${esc(wt||'')}</div>`}<div><span class="lbl">Material</span>Cera de soya</div></div>`+
+  (kit?`<div class="facts wide"><div><span class="lbl">Contenido</span><ul>${p.sz.map(([a,b])=>`<li><b style="font-weight:600">${esc(a)}</b> · ${esc(b)}</li>`).join('')}</ul></div></div>`:'');
+ const care=CARE[p.t];
+ return `<div class="band" style="padding-top:64px"><div class="wrap">
+ <a class="back" href="#c-${C.s}">← Volver</a>
+ <div class="pdp">
+  <div class="galgrid">
+   <div class="galwrap">
+    <div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos">${S.map((s,i)=>`<div class="slide">${tile(p.c)}<div class="cap"><b>Foto ${i+1} de ${S.length} · ${esc(s.t)}</b><i>${esc(s.d)}</i>${i===0?(s.cur?`<br><span class="have">Foto actual: ${esc(s.cur.split('/').pop())}</span>`:`<br><span class="miss">Falta foto principal</span>`):''}</div></div>`).join('')}</div>
+    <button class="nav2 p" id="gp" aria-label="Foto anterior">‹</button><button class="nav2 n" id="gn" aria-label="Foto siguiente">›</button>
+   </div>
+   <div class="thumbs scroll" id="th">${S.map((s,i)=>`<button aria-label="Ver foto ${i+1}: ${esc(s.t)}" aria-current="${i===0}" data-i="${i}">${tile(p.c)}<span class="n">${i+1}</span></button>`).join('')}</div>
+  </div>
+  <div class="info">
+   <a class="lbl col" href="#c-${C.s}">${esc(C.n)}</a>
+   <h1>${esc(p.n)}</h1>
+   <p class="it">${esc(p.sc[0].toUpperCase()+p.sc.slice(1))}</p>
+   <p class="lead">${TYPE[p.t]} en cera de soya. ${esc(C.ideal)}</p>
+   ${p.no?`<div class="note">${esc(p.no)}</div>`:''}
+   <hr>${facts}
+   <div class="pbig">${fmtL(p.p)}<small>MXN</small></div>
+   <div class="qty"><label for="q">Cantidad</label><div class="step"><button id="qm" aria-label="Menos">−</button><input id="q" type="number" inputmode="numeric" min="1" value="1"><button id="qp" aria-label="Más">+</button></div></div>
+   <button class="btn" id="addp"><span>Agregar al pedido · <span id="addt">${fmt(p.p)}</span></span><span class="ic"><svg><use href="#i-bag"/></svg></span></button>
+   <a class="btn ghost" id="wa" target="_blank" rel="noopener" href="${wa(p,1)}"><span>Comprar por WhatsApp</span><span class="ic"><svg><use href="#i-wa"/></svg></span></a>
+   <p class="tiny" id="inc">${cart[p.id]?`Ya tienes ${cart[p.id]} en tu pedido.`:'Arma tu pedido y envíalo completo por WhatsApp. No se paga en línea.'}</p>
+  </div>
+ </div></div></div>
+ <section class="band" style="padding-top:0"><div class="wrap care">
+  <div><span class="lbl">${care[0]}</span><p>${care[1]}</p></div>
+  <div><span class="lbl">Ideal para</span><p>${esc(C.ideal)} ¿Otro color o aroma? Se personaliza desde 10 piezas iguales.</p></div>
+  <div><span class="lbl">Cómo pedir</span><p>Agrega las piezas que quieras y envía tu pedido por WhatsApp. Te confirmamos disponibilidad, total y entrega.</p></div>
+ </div></section>
+ <section class="band recs" style="padding-top:0"><div class="wrap"><h2>También te puede gustar</h2><div class="pgrid">${recs(p).map(x=>pc(x.o,x.why)).join('')}</div></div></section>`;
+}
+
+function brief(){
+ const tot=P.reduce((s,p)=>s+shots(p).length-(p.img?1:0),0), miss=P.filter(p=>!p.img).length;
+ return `<section class="hero"><div class="wrap"><span class="lbl">Raíz · Velas de molde</span><h1>Brief de fotografía</h1><p>Cada página de producto necesita su galería. Esta lista sale de las mismas tomas que ves en cada página.</p>
+ <div class="stats"><div><b>${P.length}</b>productos</div><div><b>${miss}</b>sin foto principal</div><div><b>${tot}</b>fotos nuevas</div></div></div></section>
+ <div class="wrap" style="padding:0 max(4vw,16px)"><a class="back" href="#">← Volver</a></div>
+ <section class="band" style="padding-top:16px"><div class="wrap"><div class="sec" style="padding:20px 22px">
+ <p style="margin:0 0 12px;color:var(--mute)">Tomas para todos: principal, detalle de textura, escala y ambientada. La quinta depende del tipo de pieza; los kits suman una foto del kit completo.</p>
+ <table class="brief stack"><thead><tr><th>Producto</th><th>Colección</th><th>Foto principal</th><th>Toma especial</th><th>Ambientada</th><th style="text-align:right">Nuevas</th></tr></thead><tbody>
+ ${P.map(p=>{const s=shots(p);return `<tr><td><a href="#${p.id}">${esc(p.n)}</a></td><td>${esc(COLS[p.c].n)}</td><td>${p.img?'<span class="ok">Existe</span>':'<span class="no">Falta</span>'}</td><td>${esc(FIFTH[p.t][0])}${p.k?' + kit completo':''}</td><td>${esc(COLS[p.c].amb)}</td><td class="r">${s.length-(p.img?1:0)}</td></tr>`}).join('')}
+ </tbody></table></div></div></section>`;
+}
+
+function bindProduct(p){
+ const g=document.getElementById('gal'), th=[...document.querySelectorAll('#th button')];
+ const go=i=>{i=Math.max(0,Math.min(th.length-1,i));g.scrollTo({left:i*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ const cur=()=>Math.round(g.scrollLeft/g.clientWidth);
+ g.addEventListener('scroll',()=>{const c=cur();th.forEach((b,i)=>b.setAttribute('aria-current',i===c))},{passive:true});
+ th.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ document.getElementById('gp').onclick=()=>go(cur()-1);
+ document.getElementById('gn').onclick=()=>go(cur()+1);
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ const q=document.getElementById('q'), a=document.getElementById('wa');
+ const n=()=>Math.max(1,Math.min(999,parseInt(q.value)||1));
+ const upd=()=>{q.value=n();a.href=wa(p,n());const t=fmt(p.p*n());document.getElementById('addt').textContent=t;const b=document.getElementById('addt2');if(b)b.textContent=t};
+ document.getElementById('qm').onclick=()=>{q.value=(+q.value||1)-1;upd()};
+ document.getElementById('qp').onclick=()=>{q.value=(+q.value||1)+1;upd()};
+ q.addEventListener('change',upd);
+ const add=()=>{setQty(p.id,(cart[p.id]||0)+n());document.getElementById('inc').textContent=`Listo: llevas ${cart[p.id]} en tu pedido.`;q.value=1;upd()};
+ document.getElementById('addp').onclick=add;
+ bar.innerHTML=`<button class="cbtn" id="cbtn" aria-label="Ver pedido"><svg><use href="#i-bag"/></svg><b id="cbn"${count()?'':' hidden'}>${count()}</b></button><button class="btn" id="addp2"><span>Agregar · <span id="addt2">${fmt(p.p)}</span></span><span class="ic"><svg><use href="#i-bag"/></svg></span></button>`;
+ document.getElementById('addp2').onclick=add;
+ document.getElementById('cbtn').onclick=openCart;
+ bar.classList.add('on'); document.body.classList.add('pd');
+}
+
+/* ---------- cart ---------- */
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('raiz-pedido')||'{}')||{};for(const k in cart)if(!byId[k]||!(cart[k]>0))delete cart[k]}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('raiz-pedido',JSON.stringify(cart))}catch(e){}};
+const items=()=>Object.entries(cart).filter(([k,q])=>byId[k]&&q>0).map(([k,q])=>[byId[k],q]);
+const count=()=>items().reduce((s,[,q])=>s+q,0);
+const total=()=>items().reduce((s,[p,q])=>s+p.p*q,0);
+let form={nombre:'',entrega:'',notas:''};
+function orderMsg(){
+ const L=items().map(([p,q])=>`• ${q} × ${p.n}${p.k?' ('+p.k+')':''} — ${fmt(p.p*q)}`);
+ return `¡Hola! Quiero hacer este pedido de velas de molde:\n\n${L.join('\n')}\n\nTotal estimado: ${fmt(total())}`+
+  (form.nombre?`\nNombre: ${form.nombre}`:'')+(form.entrega?`\nEntrega: ${form.entrega}`:'')+(form.notas?`\nNotas: ${form.notas}`:'')+
+  `\n\n¿Me confirman disponibilidad y total? Gracias.`;
+}
+function setQty(id,q){
+ q=Math.max(0,Math.min(999,q)); if(q)cart[id]=q; else delete cart[id]; save(); syncCart(id,true);
+}
+function syncCart(id,bump){
+ const c=count(), pill=document.getElementById('pill');
+ document.getElementById('pillc').textContent=c;
+ document.getElementById('pillt').textContent=`Ver pedido · ${fmt(total())}`;
+ pill.classList.toggle('on',c>0); document.body.classList.toggle('hc',c>0);
+ if(bump){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump')}
+ const cb=document.getElementById('cbn'); if(cb){cb.textContent=c;cb.hidden=!c}
+ if(id){const el=document.querySelector(`[data-ctl="${id}"]`);if(el)el.outerHTML=ctl(byId[id])}
+ if(document.body.classList.contains('open'))drawCart();
+}
+function drawCart(){
+ const I=items(), b=document.getElementById('dbody'), f=document.getElementById('dfoot');
+ if(!I.length){b.innerHTML=`<p class="empty">Tu pedido está vacío. Toca + en cualquier pieza para agregarla.</p>`;f.innerHTML=`<button class="btn" id="keep" style="max-width:none"><span>Ver piezas</span><span class="ic">→</span></button>`;document.getElementById('keep').onclick=closeCart;return}
+ b.innerHTML=I.map(([p,q])=>`<div class="ci">${tile(p.c)}<div><strong>${esc(p.n)}</strong><small>${esc(p.k||'Pieza')} · ${fmt(p.p)} c/u</small></div><div class="r"><div class="mini"><button data-dec="${p.id}" aria-label="Quitar uno de ${esc(p.n)}">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Agregar otro ${esc(p.n)}">+</button></div><span class="price">${fmt(p.p*q)}</span><button class="rm" data-rm="${p.id}">Quitar</button></div></div>`).join('')+
+ `<div class="tot"><span>Total estimado</span><span class="price">${fmt(total())}</span></div>
+ <p class="fine">Precios por pieza o kit, sin envío. Raíz te confirma disponibilidad, total final y entrega por WhatsApp.</p>
+ <label class="fld">Tu nombre <span style="font-weight:400;color:var(--mute)">(opcional)</span><input id="fn" autocomplete="name" value="${esc(form.nombre)}"></label>
+ <label class="fld">Entrega<select id="fe"><option value="">Lo platicamos por WhatsApp</option>${['Paso a recoger','Envío a domicilio'].map(o=>`<option${form.entrega===o?' selected':''}>${o}</option>`).join('')}</select></label>
+ <label class="fld">Notas <span style="font-weight:400;color:var(--mute)">(opcional)</span><textarea id="fno" placeholder="Fecha que lo necesitas, colores, si es para regalo…">${esc(form.notas)}</textarea></label>
+ <details class="pv"><summary>Ver el mensaje que se enviará</summary><p id="omsg"></p></details>
+ <div class="clear" id="clr"><button id="clr1">Vaciar pedido</button></div>`;
+ f.innerHTML=`<a class="btn" id="send" target="_blank" rel="noopener"><span>Enviar pedido por WhatsApp</span><span class="ic"><svg><use href="#i-wa"/></svg></span></a>`;
+ const ref=()=>{document.getElementById('omsg').textContent=orderMsg();document.getElementById('send').href=`https://wa.me/${WA}?text=${encodeURIComponent(orderMsg())}`};
+ [['fn','nombre'],['fe','entrega'],['fno','notas']].forEach(([i,k])=>{const el=document.getElementById(i);el.addEventListener('input',()=>{form[k]=el.value.trim().slice(0,300);ref()})});
+ ref();
+ document.getElementById('clr1').onclick=()=>{document.getElementById('clr').innerHTML=`<span>¿Vaciar todo el pedido?</span><button id="cy">Sí, vaciar</button><button id="cn">No</button>`;
+  document.getElementById('cy').onclick=()=>{cart={};save();syncCart();document.querySelectorAll('[data-ctl]').forEach(e=>e.outerHTML=ctl(byId[e.dataset.ctl]))};
+  document.getElementById('cn').onclick=drawCart};
+}
+let lastFocus=null;
+function openCart(){lastFocus=document.activeElement;document.body.classList.add('open');drawCart();document.getElementById('dclose').focus()}
+function closeCart(){document.body.classList.remove('open');if(lastFocus)lastFocus.focus()}
+document.getElementById('pill').onclick=openCart;
+document.getElementById('dclose').onclick=closeCart;
+document.getElementById('scrim').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))closeCart()});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-inc],[data-dec],[data-rm]'); if(!t)return;
+ if(t.dataset.inc)setQty(t.dataset.inc,(cart[t.dataset.inc]||0)+1);
+ else if(t.dataset.dec)setQty(t.dataset.dec,(cart[t.dataset.dec]||0)-1);
+ else setQty(t.dataset.rm,0);
+});
+
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ bar.classList.remove('on'); document.body.classList.remove('pd','open');
+ if(h==='fotos'){app.innerHTML=brief();document.title='Brief de fotos | Raíz'}
+ else if(byId[h]){const p=byId[h];app.innerHTML=product(p);bindProduct(p);document.title=p.n.toUpperCase()+' | Raíz'}
+ else{const ck=h.startsWith('c-')?h.slice(2):'', f=COLS[ck]?ck:(Object.keys(COLS).find(k=>COLS[k].s===ck)||'');app.innerHTML=catalog();document.title=(f?COLS[f].n+' · ':'')+'Velas de molde | Raíz';window.scrollTo(0,0);bindCatalog(f);return}
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+syncCart();
+}
+</script>
+</body>
+</html>
